@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-color-mode="auto" data-color-mode-switch="true">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -19,25 +19,39 @@
       }
     </style>
     <script>
-      const useChoice = localStorage.getItem('vuepress-color-scheme')
-      const systemStatus =
-        'matchMedia' in window
-          ? window.matchMedia('(prefers-color-scheme: dark)').matches
-          : false
+      ;(() => {
+        const root = document.documentElement
+        // `colorMode` and `colorModeSwitch` are injected into this template at
+        // build time, so the very first paint can follow the theme options
+        const colorMode = root.dataset.colorMode || 'auto'
+        const colorModeSwitch = root.dataset.colorModeSwitch !== 'false'
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+        let isDark = false
 
-      if (useChoice === 'light') {
-        document.documentElement.dataset.theme = 'light'
-      } else if (useChoice === 'dark' || systemStatus) {
-        document.documentElement.dataset.theme = 'dark'
-      }
+        if (!colorModeSwitch) {
+          // switching is disabled, the mode is not a preference
+          isDark = colorMode === 'dark'
+        } else {
+          // the stored preference falls back to the configured mode, and
+          // `auto` follows the system
+          const preference =
+            localStorage.getItem('vuepress-color-scheme') || colorMode
+
+          isDark = preference === 'auto' ? prefersDark : preference === 'dark'
+        }
+
+        root.dataset.theme = isDark ? 'dark' : 'light'
+      })()
     </script>
     <meta name="theme-color" content="#42B983"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="msapplication-TileColor" content="#000000"><meta name="application-name" content="各应用 URI Scheme"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"><title>各应用 URI Scheme</title><meta name="description" content="各应用 URI Scheme">
-    <link rel="preload" href="/assets/style-CUe_Scyr.css" as="style"><link rel="stylesheet" href="/assets/style-CUe_Scyr.css">
-    <link rel="modulepreload" href="/assets/app-DWUv7ubi.js"><link rel="modulepreload" href="/assets/404.html-BHquOvAS.js">
+    <link rel="preload" href="/assets/style-DVPONGMN.css" as="style"><link rel="stylesheet" href="/assets/style-DVPONGMN.css">
+    <link rel="modulepreload" href="/assets/app-D478wZvH.js"><link rel="modulepreload" href="/assets/404.html-BLZ9b6TE.js">
     
   </head>
   <body>
-    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-61bc2c00><main class="page" data-v-61bc2c00><div vp-content data-v-61bc2c00><h1 data-v-61bc2c00>404</h1><blockquote data-v-61bc2c00>这里怎么空荡荡的？</blockquote><a class="route-link" href="/" data-v-61bc2c00>返回首页</a></div></main></div><!--[--><!----><!----><!--]--><!--]--></div>
-    <script type="module" src="/assets/app-DWUv7ubi.js" defer></script>
+    <div id="app"><!--[--><div class="vp-theme-container" vp-container data-v-62fd1671><main class="page" data-v-62fd1671><div vp-content data-v-62fd1671><h1 data-v-62fd1671>404</h1><blockquote data-v-62fd1671>这里怎么空荡荡的？</blockquote><a class="route-link" href="/" data-v-62fd1671>返回首页</a></div></main></div><!--[--><!----><div id="pwa-install"><!----><div id="install-modal-wrapper" style="display:none;"><div class="vp-pwa-install-background"></div><div class="vp-pwa-install-modal"><div class="vp-pwa-install-header"><button type="button" class="vp-pwa-install-close-button" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" class="vp-pwa-icon vp-pwa-close-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-label="close icon"><path d="M589.654 511.965 1007.212 84.22a49.777 49.777 0 0 0-.73-70.02 49.046 49.046 0 0 0-69.687.665L519.967 441.946 85.882 14.2a49.08 49.08 0 0 0-69.687.664 49.777 49.777 0 0 0 .664 70.019l433.454 427.082L16.859 939.048a49.777 49.777 0 0 0-.664 70.019 49.013 49.013 0 0 0 69.687.663l434.085-427.746 416.828 427.083A49.013 49.013 0 0 0 972.037 1024a48.416 48.416 0 0 0 34.512-14.27 49.777 49.777 0 0 0 .73-70.019z"></path></svg></button><div class="vp-pwa-install-logo"><!----><div class="vp-pwa-install-title"><h1></h1><p class="vp-pwa-install-desc">该应用可以安装在你的 PC 或移动设备上。这将使该 Web 应用程序外观和行为与其他应用程序相同。它将在出现在应用程序列表中，并可以固定到主屏幕，开始菜单或任务栏。此 Web 应用程序还将能够与其他应用程序和你的操作系统安全地进行交互。</p></div></div></div><div class="vp-pwa-install-content"><div class="vp-pwa-install-highlight"><!----><!----></div><div class="vp-pwa-install-description"><h3>详情</h3><p></p></div></div><div class="vp-pwa-install-button-wrapper"><button type="button" class="vp-pwa-install-button">安装<span></span></button><button type="button" class="vp-pwa-install-cancel-button">取消</button></div></div></div></div><!----><!--]--><!--]--></div>
+    <script type="module" src="/assets/app-D478wZvH.js" defer></script>
   </body>
 </html>
