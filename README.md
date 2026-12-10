@@ -24,7 +24,7 @@ deploys pushes to `master` to the existing `gh-pages` branch.
 
 VuePress 2 is still a release candidate. Core and the Vite bundler are pinned
 to `2.0.0-rc.33`; the classic theme, search, and PWA plugins are pinned to the
-compatible `2.0.0-rc.142` release. Update these together and commit the npm
+compatible `2.0.0-rc.144` release. Update these together and commit the npm
 lockfile. The npm `latest` tag still points to VuePress 1; VuePress 2 uses `next`.
 
 `@vuepress/theme-classic` preserves the existing layout after the former default
